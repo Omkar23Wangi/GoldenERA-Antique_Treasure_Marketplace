@@ -85,6 +85,13 @@ export default function CheckoutPage() {
   const tax = calculateTax(subtotal);
   const total = subtotal + shipping + tax;
 
+  // Update payment method if total exceeds 5 lakh
+  useEffect(() => {
+    if (total > 500000 && paymentMethod === 'Razorpay') {
+      setPaymentMethod('Card');
+    }
+  }, [total, paymentMethod]);
+
   const handlePlaceOrder = async () => {
     setCheckoutError(null);
     setIsProcessing(true);
@@ -592,20 +599,32 @@ export default function CheckoutPage() {
                   <div className="space-y-4">
 
                     <div className="space-y-4">
-                      <div className="flex items-center">
+                      <div className={`flex items-center ${total > 500000 ? 'opacity-60' : ''}`}>
                         <input
                           id="payment-razorpay"
                           name="payment"
                           type="radio"
                           checked={paymentMethod === 'Razorpay'}
                           onChange={() => setPaymentMethod('Razorpay')}
-                          className="h-4 w-4 text-amber-600 focus:ring-amber-500"
+                          disabled={total > 500000}
+                          className="h-4 w-4 text-amber-600 focus:ring-amber-500 disabled:cursor-not-allowed"
                         />
-                        <label htmlFor="payment-razorpay" className="ml-3 block text-gray-700">
+                        <label htmlFor="payment-razorpay" className={`ml-3 block text-gray-700 ${total > 500000 ? 'cursor-not-allowed' : ''}`}>
                           <span className="block font-medium">Online Payment (Razorpay)</span>
                           <span className="block text-sm text-gray-500">Secure payment with Cards, UPI, Netbanking, etc.</span>
                         </label>
                       </div>
+
+                      {total > 500000 && (
+                        <div className="ml-7 p-2 bg-amber-50 border border-amber-200 rounded-lg text-[10px] sm:text-xs text-amber-900 font-medium animate-in fade-in slide-in-from-top-1 duration-300">
+                          <span className="flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Your amout is more than 5 lakh please pay with card
+                          </span>
+                        </div>
+                      )}
 
                       <div className="flex items-center">
                         <input
@@ -797,13 +816,7 @@ export default function CheckoutPage() {
                 </p>
               )}
 
-              {paymentMethod === 'Razorpay' && (
-                <div className="mt-4 p-3 bg-red-50 border border-red-100 rounded-lg">
-                  <p className="text-xs text-red-800 text-center leading-relaxed">
-                    <strong>* Note:</strong> As Razorpay is operating in test mode, the payment gateway will display a maximum limit of ₹5,00,000. However, your actual order total will be correctly recorded in your dashboard.
-                  </p>
-                </div>
-              )}
+              {/* Razorpay Information Note removed as per request */}
 
               <p className="mt-4 text-xs text-gray-500 text-center">
                 By placing your order, you agree to GoldenEra's privacy policy and terms of service.

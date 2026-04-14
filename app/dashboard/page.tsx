@@ -175,8 +175,17 @@ export default function DashboardPage() {
                   )}
                 </div>
                 <div className="ml-4 flex-1">
-                  <h3 className="font-medium text-gray-900">
-                    Order #{order._id.substring(0, 8).toUpperCase()} {order.status}
+                  <h3 className="font-medium text-gray-900 flex items-center gap-2">
+                    {order.items && order.items.length > 0
+                      ? `${order.items[0].name}${order.items.length > 1 ? ` (+${order.items.length - 1} more)` : ''}`
+                      : `Order #${order._id.substring(0, 8).toUpperCase()}`}
+                    <span className={`text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded font-bold ${order.status === 'delivered' ? 'bg-green-100 text-green-700' :
+                        order.status === 'cancelled' ? 'bg-red-100 text-red-700' :
+                          order.status === 'shipped' ? 'bg-blue-100 text-blue-700' :
+                            'bg-amber-100 text-amber-700'
+                      }`}>
+                      {order.status}
+                    </span>
                   </h3>
                   <p className="text-sm text-gray-500">
                     {new Date(order.createdAt || order.date).toLocaleDateString()} at {new Date(order.createdAt || order.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
