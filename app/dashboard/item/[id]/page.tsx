@@ -21,11 +21,16 @@ export default function ItemDetailPage({ params }: { params: Promise<{ id: strin
   const [isSoldOut, setIsSoldOut] = useState(false);
   const [scrollPhase, setScrollPhase] = useState<'image' | 'name' | 'details'>('image');
 
-  // Zoom functionality
+  // Zoom functionality for product image
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const zoomLevel = 2.5; // Magnification level
+
+  // Hero Torch Effect functionality
+  const heroContainerRef = useRef<HTMLDivElement>(null);
+  const [heroMousePos, setHeroMousePos] = useState({ x: 0, y: 0 });
+  const [isHeroHovering, setIsHeroHovering] = useState(false);
 
   useEffect(() => {
     document.title = item ? `${item.name} | Golden ERA` : "Item Details | Golden ERA";
@@ -171,14 +176,28 @@ export default function ItemDetailPage({ params }: { params: Promise<{ id: strin
   const handleMouseEnter = () => setIsHovering(true);
   const handleMouseLeave = () => setIsHovering(false);
 
+  const handleHeroMouseMove = (e: React.MouseEvent) => {
+    if (heroContainerRef.current) {
+      const rect = heroContainerRef.current.getBoundingClientRect();
+      setHeroMousePos({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      });
+    }
+  };
+
   return (
     <div className="bg-amber-50 min-h-full">
       {/* Full Screen Hero Image */}
       <motion.section
-        className="relative h-screen w-full overflow-hidden"
+        ref={heroContainerRef}
+        className="relative h-screen w-full overflow-hidden cursor-default"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
+        onMouseMove={handleHeroMouseMove}
+        onMouseEnter={() => setIsHeroHovering(true)}
+        onMouseLeave={() => setIsHeroHovering(false)}
       >
         {/* Full Screen Image - No Crop */}
         <motion.div
@@ -191,13 +210,21 @@ export default function ItemDetailPage({ params }: { params: Promise<{ id: strin
           }}
         />
 
-        {/* Black Overlay - Always visible for name readability */}
-        <motion.div
-          className="absolute inset-0"
-          style={{ backgroundColor: isSoldOut ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.5)' }}
-        />
+        {/* Solid Overlay - Replicating app/page.tsx logic */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-1000 pointer-events-none bg-black/70 ${isHeroHovering ? 'opacity-0' : 'opacity-100'}`}
+          style={{
+            backgroundColor: isSoldOut ? 'rgba(0, 0, 0, 0.5)' : undefined
+          }}
+        ></div>
 
-        {/* Sold Out Indicator - Red horizontal line */}
+        {/* Spot Light Overlay - Replicating app/page.tsx logic */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-1000 pointer-events-none ${isHeroHovering ? 'opacity-100' : 'opacity-0'}`}
+          style={{
+            background: `radial-gradient(circle 400px at ${heroMousePos.x}px ${heroMousePos.y}px, transparent 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 0.6) 70%, rgba(0, 0, 0, 0.7) 100%)`
+          }}
+        ></div>
 
 
         {/* Back Button */}
