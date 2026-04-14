@@ -10,7 +10,6 @@
     "migrate:purchases": "ts-node scripts/migratePurchasesToDB.ts"
   },
   "dependencies": {
-    "@next/swc-win32-x64-msvc": "^16.2.3",
     "@types/nodemailer": "^7.0.3",
     "dotenv": "^17.2.3",
     "framer-motion": "^12.38.0",
