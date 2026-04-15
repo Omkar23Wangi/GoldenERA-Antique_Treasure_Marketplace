@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     otpStore.set(email.toLowerCase().trim(), { otp, expiresAt });
 
     // Send OTP email
-    await sendEmail({
+    const emailResult = await sendEmail({
       to: email,
       subject: 'Golden ERA — Password Reset OTP',
       text: `Your OTP for password reset is: ${otp}. It expires in 10 minutes.`,
@@ -49,6 +49,13 @@ export async function POST(request: NextRequest) {
         </div>
       `,
     });
+
+    if (emailResult && 'error' in emailResult) {
+      return NextResponse.json({
+        error: 'Failed to send OTP email. Please try again later.',
+        details: emailResult.error
+      }, { status: 500 });
+    }
 
     return NextResponse.json({ success: true, message: 'OTP sent to your email.' });
   } catch (error) {

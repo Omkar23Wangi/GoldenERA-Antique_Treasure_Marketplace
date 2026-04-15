@@ -361,6 +361,9 @@ export default function RegisterPage() {
                   }`}
                 placeholder="Create a password"
               />
+              <p className="mt-1 text-xs text-gray-500 italic">
+                Password must be at least 6 characters.
+              </p>
               {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
             </div>
 

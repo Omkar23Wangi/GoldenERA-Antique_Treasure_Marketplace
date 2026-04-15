@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import path from 'path';
 
 interface EmailOptions {
   to: string;
@@ -20,14 +21,13 @@ export async function sendEmail(options: EmailOptions) {
     console.warn('Missing email configuration env vars; using JSON transport fallback (no real email sent).');
     transporter = nodemailer.createTransport({ jsonTransport: true });
   } else {
-
     // Gmail-specific configuration
     const isGmail = (process.env.EMAIL_HOST || '').includes('gmail.com');
 
     const transporterConfig: any = {
       host: process.env.EMAIL_HOST,
       port: parseInt(process.env.EMAIL_PORT as string),
-      secure: false, // true for 465, false for other ports
+      secure: false, // true for 587, false for other ports
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
@@ -47,13 +47,16 @@ export async function sendEmail(options: EmailOptions) {
       await transporter.verify();
     } catch (error) {
       console.error('Email server verification failed:', error);
-      // Do not throw; fall back to JSON transport to avoid blocking orders
-      transporter = nodemailer.createTransport({ jsonTransport: true });
+      // Do not throw here; but we will check later
+      // For critical emails (OTP), we might want to know if this failed
     }
   }
 
+  const fromName = "Golden ERA";
+  const fromEmail = process.env.EMAIL_USER || 'no-reply@goldenera.local';
+
   const mailOptions = {
-    from: process.env.EMAIL_FROM || (process.env.EMAIL_USER ? `"GoldenEra" <${process.env.EMAIL_USER}>` : '"GoldenEra" <no-reply@goldenera.local>'),
+    from: process.env.EMAIL_FROM ? `"${process.env.EMAIL_FROM}" <${fromEmail}>` : `"${fromName}" <${fromEmail}>`,
     to: options.to,
     subject: options.subject,
     text: options.text,
@@ -61,7 +64,7 @@ export async function sendEmail(options: EmailOptions) {
     attachments: [
       {
         filename: 'glogo.png',
-        path: process.cwd() + '/public/glogo.png',
+        path: path.join(process.cwd(), 'public', 'glogo.png'),
         cid: 'glogo' // Access image within HTML as <img src="cid:glogo" />
       }
     ]
