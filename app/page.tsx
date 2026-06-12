@@ -63,7 +63,7 @@ export default function Home() {
           <div className=" relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-32">
             <div className="text-center">
               <div className=" flex justify-center mb-4 md:mb-6">
-                <img src="/shadow.png" alt="Golden Era Logo" className="h-32 md:h-40 lg:h-48 w-auto object-contain drop-shadow-2xl" />
+                <img src="/shadow.webp" alt="Golden Era Logo" className="h-32 md:h-40 lg:h-48 w-auto object-contain drop-shadow-2xl" />
               </div>
               <p className="text-lg sm:text-xl md:text-2xl text-amber-100 max-w-2xl md:max-w-3xl mx-auto mb-6 md:mb-10">
                 Discover exquisite antique treasures from bygone eras. From royal artifacts to timeless art pieces, find the perfect piece of history for your collection.
