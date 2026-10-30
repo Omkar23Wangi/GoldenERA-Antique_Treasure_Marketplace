@@ -3,13 +3,13 @@
 **Golden Era** is a premium e-commerce platform dedicated to the curation and sale of exquisite antique treasures from around the world.
 
 ## 🚀 Built With
-- **Frontend**: Next.js 15 (App Router), React, Tailwind CSS, Framer Motion
-- **Backend**: Next.js API Routes, MongoDB Atlas, Mongoose
+- **Frontend**: Next.js 16 (App Router), React, Tailwind CSS, Framer Motion
+- **Backend**: Next.js API Routes, Neon PostgreSQL, Drizzle ORM
 - **Authentication**: Custom JWT-based Auth with OTP Verification
 - **Payments**: Razorpay Integration
 - **Emails**: Nodemailer (Gmail SMTP)
 
-## � Project Structure
+## 📁 Project Structure
 ```text
 antique/
 ├── app/                  # Next.js App Router (Pages & APIs)
@@ -17,25 +17,10 @@ antique/
 │   ├── dashboard/        # User & Admin Dashboard Pages
 │   └── register/         # Auth Flows
 ├── components/           # Reusable UI Components
-├── lib/                  # Utilities, Contexts, and Services
-├── models/               # Mongoose Database Schemas
+├── lib/                  # Utilities, Contexts, Services, & Drizzle DB Schema
+│   └── db/               # Drizzle Schema & PostgreSQL Connection
 ├── public/               # Static Assets (Images, Icons)
-└── scripts/              # Database Maintenance Scripts
-```
-
-## �🛠️ Getting Started
-
-### 1. Prerequisite
-Ensure you have **Node.js 18+** and a **MongoDB Atlas** account.
-
-### 2. Installation
-```bash
-npm install
-```
-
-### 3. Running the App
-```bash
-npm run dev
+└── scripts/              # Migration Scripts
 ```
 
 ## ✨ Key Features
@@ -43,19 +28,19 @@ npm run dev
 - **Admin Command Center**: Advanced CRUD for products, orders, and customer insights.
 - **Secure Authentication**: OTP-verified registration and JWT-based session management.
 - **Premium UX**: Fluid animations with Framer Motion and a responsive, high-performance UI.
-- **Smart Cart & Wishlist**: Real-time synchronization with persistent cloud data and local storage.
+- **Smart Cart & Wishlist**: Real-time synchronization with Neon PostgreSQL database and local storage.
 
 ## 🛠️ Technical Highlights
-- **Serverless Architecture**: Built on Next.js 15 App Router for optimal performance.
-- **Optimized Data Fetching**: Hybrid approach using both Server Components and Client Side Rendering for the fastest possible load times.
-- **Database Scalability**: MongoDB Atlas integration with TTL indexes for OTPs and efficient connection pooling.
-- **Clean Codebase**: Adheres to modern React patterns, modular components, and absolute pathing for maintainability.
+- **Serverless Architecture**: Built on Next.js 16 App Router for optimal performance.
+- **Optimized Data Fetching**: Hybrid approach using both Server Components and Client Side Rendering.
+- **Database Scalability**: Neon PostgreSQL integration with Drizzle ORM for type-safe queries and high performance.
+- **Clean Codebase**: Adheres to modern React patterns, modular components, and maintainable project structure.
 
 ## 🛡️ Security & Performance
 - **Data Protection**: Sensitive environment variables protected by `.env.local` and never exposed on the client.
 - **Password Security**: Modern hashing and OTP-based verification for critical account actions.
-- **Image Optimization**: Automatic image resizing and lazy loading via Next.js `next/image` equivalent patterns.
-- **Connection Handling**: Robust MongoDB connection singleton to prevent socket exhaustion.
+- **Image Optimization**: Automatic image resizing and lazy loading via Next.js `next/image`.
+- **Connection Handling**: Robust PostgreSQL connection pool via Drizzle ORM to prevent socket exhaustion.
 
 ## 🗺️ Future Roadmap
 - [ ] Multi-currency support for international buyers.
